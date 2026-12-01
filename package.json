@@ -1,0 +1,16 @@
+{
+    "name": "z80-workspace",
+    "private": true,
+    "type": "module",
+    "packageManager": "pnpm@10.4.1",
+    "scripts": {
+        "dev": "pnpm --filter @z80/desktop dev",
+        "build": "pnpm --filter @z80/desktop build",
+        "start": "pnpm --filter @z80/desktop start",
+        "check": "pnpm --filter @z80/desktop check",
+        "format": "npx prettier . -w --tab-width 4 --print-width 150 --semi false"
+    },
+    "devDependencies": {
+        "svelte": "^5.59.2"
+    }
+}

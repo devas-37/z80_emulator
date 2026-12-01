@@ -1,0 +1,8 @@
+{
+    "version": "1.24.1",
+    "source": "https://github.com/z00m128/sjasmplus/releases/tag/v1.24.1",
+    "sourceArchiveSha256": "07531e50e8d5c2476d11c026440bdd9c62b152961b42b1e2a8d13e48a384cc13",
+    "platform": "darwin-arm64",
+    "build": "make -j4 USE_LUA=0",
+    "binarySha256": "99ab275c7a22024f92c189ad0a25c597964efcb2e990bd97da057bea5b644a35"
+}

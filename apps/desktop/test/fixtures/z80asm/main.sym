@@ -1,0 +1,2 @@
+array:	equ $4000
+value:	equ $1234

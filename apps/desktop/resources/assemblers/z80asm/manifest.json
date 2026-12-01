@@ -1,0 +1,8 @@
+{
+    "version": "1.8",
+    "source": "https://download.savannah.gnu.org/releases/z80asm/z80asm-1.8.tar.gz",
+    "sourceArchiveSha256": "67fba9940582cddfa70113235818fb52d81e5be3db483dfb0816acb330515f64",
+    "platform": "darwin-arm64",
+    "provenance": "Homebrew z80asm 1.8 bottle; links only to /usr/lib/libSystem.B.dylib",
+    "binarySha256": "cd9312f8f4f906bc8b11060571f01674fbe04658af2b2f62ff252fc1c3087a9a"
+}

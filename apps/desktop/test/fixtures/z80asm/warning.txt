@@ -1,0 +1,1 @@
+main.asm:2: warning: byte value 256 (0x100) truncated

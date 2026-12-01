@@ -1,0 +1,14 @@
+# File main.asm
+0000			; z80asm 1.8 native output fixture 
+0000			 
+0000			org $8000 
+8000			value: equ $1234 
+8000 21 00 40		 LD HL,array 
+8003 76			 HALT 
+8004			org $4000 
+4000			array: 
+4000 01 02 03 04 05	 DB 1,2,3,4,5 
+4005 34 12		 DW value 
+4007 0xaa...		 DS 5,$AA 
+# End of file main.asm
+400c

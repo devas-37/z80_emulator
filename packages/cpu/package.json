@@ -1,0 +1,19 @@
+{
+    "name": "@z80/cpu",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "main": "./index.js",
+    "exports": {
+        ".": {
+            "types": "./index.d.ts",
+            "default": "./index.js"
+        },
+        "./Z80": "./Z80.js",
+        "./sram": "./sram.js"
+    },
+    "scripts": {
+        "test": "node --test"
+    },
+    "types": "./index.d.ts"
+}

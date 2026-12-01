@@ -1,0 +1,9 @@
+# file opened: main.asm
+1     0000                      ORG $0000
+2     0000 21 00 40             LD HL, array
+3     0003 76                   HALT
+4     0004                      ORG $4000
+5     4000 01 02 03 04  array:  DB 1, 2, 3, 4, 5
+5     4004 05
+6     4005
+# file closed: main.asm

@@ -1,0 +1,24 @@
+{
+    "name": "@z80/devices",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts",
+        "./lcd2004": "./src/lcd2004/index.ts",
+        "./Lcd2004.svelte": "./src/lcd2004/Lcd2004.svelte",
+        "./keyboard": "./src/keyboard/device.ts"
+    },
+    "scripts": {
+        "test": "node --experimental-strip-types --test test/*.test.mjs",
+        "demo": "NODE_OPTIONS=--experimental-strip-types vite --host 127.0.0.1",
+        "build:demo": "NODE_OPTIONS=--experimental-strip-types vite build"
+    },
+    "peerDependencies": {
+        "svelte": "^5.0.0"
+    },
+    "devDependencies": {
+        "@sveltejs/vite-plugin-svelte": "7.3.2",
+        "vite": "8.4.0"
+    }
+}

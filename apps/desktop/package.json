@@ -1,0 +1,38 @@
+{
+    "name": "@z80/desktop",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "main": "./out/main/index.js",
+    "scripts": {
+        "dev": "electron-vite dev",
+        "build": "electron-vite build",
+        "start": "electron-vite preview",
+        "check": "svelte-check --tsconfig ./tsconfig.json",
+        "test:assembly": "node --experimental-strip-types --test test/assembly.test.mjs test/z80asm.test.mjs",
+        "test:emulation": "node --experimental-strip-types --test test/emulation.test.mjs test/execution-modes.test.mjs test/source-map.test.mjs test/register-changes.test.mjs test/flag-reasons.test.mjs test/lcd-device.test.mjs",
+        "test:files": "node --experimental-strip-types --test test/files.test.mjs test/drafts.test.mjs test/drafts-ipc.test.mjs ../../packages/editor/test/save.test.mjs test/ui-state.test.mjs test/shortcuts.test.mjs test/projects.test.mjs",
+        "test:profile": "node --experimental-strip-types test/performance/execution-profile.mjs",
+        "test:hardware": "node --experimental-strip-types --test test/hardware.test.mjs test/memory-range.test.mjs test/memory-inspection.test.mjs"
+    },
+    "dependencies": {
+        "@z80/cpu": "workspace:^",
+        "@z80/devices": "workspace:*",
+        "@z80/editor": "workspace:*",
+        "@z80/ui": "workspace:*",
+        "lucide-svelte": "^1.0.1",
+        "marked": "^18.4.0",
+        "prismjs": "^1.30.0"
+    },
+    "devDependencies": {
+        "@sveltejs/vite-plugin-svelte": "latest",
+        "@types/node": "^24.19.4",
+        "@types/prismjs": "^1.26.6",
+        "electron": "latest",
+        "electron-vite": "latest",
+        "svelte": "latest",
+        "svelte-check": "latest",
+        "typescript": "~6.0.3",
+        "vite": "latest"
+    }
+}

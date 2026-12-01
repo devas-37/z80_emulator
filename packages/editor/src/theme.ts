@@ -1,0 +1,60 @@
+import { EditorView } from "@codemirror/view"
+import { HighlightStyle, syntaxHighlighting } from "@codemirror/language"
+import { tags } from "@lezer/highlight"
+
+/** Uses frontend GitHub CSS tokens; follows light/dark changes without remounting. */
+export const githubTheme = [
+    EditorView.theme({
+        "&": { color: "var(--editor-foreground)", backgroundColor: "var(--editor-background)", fontSize: "14px" },
+        ".cm-scroller": { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", lineHeight: "1.6" },
+        ".cm-content": { caretColor: "var(--players-0-cursor)", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" },
+        ".cm-cursor, .cm-dropCursor": { borderLeftColor: "var(--players-0-cursor)" },
+        ".cm-gutters": { color: "var(--editor-line-number)", backgroundColor: "var(--editor-gutter-background)", borderColor: "var(--border)" },
+        ".cm-activeLineGutter": { color: "var(--editor-active-line-number)", backgroundColor: "var(--editor-active-line-background)" },
+        ".cm-activeLine": { backgroundColor: "var(--editor-active-line-background)" },
+        "&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection": { backgroundColor: "var(--players-0-selection)" },
+        "&.cm-focused .cm-vimMode .cm-selectionBackground, .cm-vimMode .cm-selectionBackground": {
+            backgroundColor: "var(--players-0-selection) !important",
+        },
+        ".cm-selectionMatch": { backgroundColor: "var(--editor-document-highlight-read-background)" },
+        ".cm-searchMatch": { backgroundColor: "var(--search-match-background)" },
+        ".cm-searchMatch.cm-searchMatch-selected": { outline: "1px solid var(--border-selected)" },
+        ".cm-matchingBracket": { backgroundColor: "var(--editor-document-highlight-write-background)" },
+        ".cm-panels, .cm-tooltip": { backgroundColor: "var(--panel-background)", color: "var(--text)", borderColor: "var(--border)" },
+        ".cm-tooltip-autocomplete > ul > li[aria-selected]": { backgroundColor: "var(--element-selected)", color: "var(--text)" },
+        ".cm-foldPlaceholder": { backgroundColor: "var(--element-background)", color: "var(--text-placeholder)", borderColor: "var(--border)" },
+        ".cm-fat-cursor": { backgroundColor: "var(--vim-normal-background)", color: "var(--vim-normal-foreground)" },
+        "&:not(.cm-focused) .cm-fat-cursor": { outlineColor: "var(--vim-normal-background)", backgroundColor: "transparent" },
+    }),
+    syntaxHighlighting(
+        HighlightStyle.define([
+            { tag: tags.comment, color: "var(--syntax-comment-color)" },
+            { tag: tags.keyword, color: "var(--syntax-keyword-color)" },
+            { tag: tags.operator, color: "var(--syntax-operator-color)" },
+            { tag: tags.string, color: "var(--syntax-string-color)" },
+            { tag: tags.escape, color: "var(--syntax-string-escape-color)" },
+            { tag: tags.regexp, color: "var(--syntax-string-regex-color)" },
+            { tag: tags.number, color: "var(--syntax-number-color)" },
+            { tag: tags.bool, color: "var(--syntax-boolean-color)" },
+            { tag: tags.processingInstruction, color: "var(--syntax-preproc-color)" },
+            { tag: tags.labelName, color: "var(--syntax-label-color)" },
+            { tag: tags.special(tags.variableName), color: "var(--syntax-variable-special-color)" },
+            { tag: tags.standard(tags.variableName), color: "var(--syntax-variable-builtin-color)" },
+            { tag: tags.constant(tags.variableName), color: "var(--syntax-constant-color)" },
+            { tag: tags.variableName, color: "var(--syntax-variable-color)" },
+            { tag: tags.function(tags.variableName), color: "var(--syntax-function-color)" },
+            { tag: tags.propertyName, color: "var(--syntax-property-color)" },
+            { tag: tags.typeName, color: "var(--syntax-type-color)" },
+            { tag: tags.tagName, color: "var(--syntax-tag-color)" },
+            { tag: tags.attributeName, color: "var(--syntax-attribute-color)" },
+            { tag: tags.punctuation, color: "var(--syntax-punctuation-color)" },
+            { tag: tags.separator, color: "var(--syntax-punctuation-delimiter-color)" },
+            { tag: tags.bracket, color: "var(--syntax-punctuation-bracket-color)" },
+            { tag: tags.heading, color: "var(--syntax-title-color)", fontWeight: "700" },
+            { tag: tags.emphasis, fontStyle: "italic" },
+            { tag: tags.strong, fontWeight: "700" },
+            { tag: tags.link, color: "var(--syntax-link-uri-color)" },
+            { tag: tags.invalid, color: "var(--error)" },
+        ]),
+    ),
+]
